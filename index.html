@@ -41,7 +41,7 @@ textarea{font:16px var(--sans);width:100%;min-height:110px;padding:12px;border-r
 <body>
 <header>
   <div class="w"><img src="icon-192.png" alt=""><div><b>Ala Cidade Tiradentes II</b><span>Portal do Amigo · iniciativa independente de apoio local</span></div></div>
-  <div class="ola"><h1 id="ola">Que bom ter você aqui</h1><p id="olaSub">Um pouco de luz para o seu dia.</p></div>
+  <div class="ola"><h1 id="ola">Que bom ter você aqui</h1><p id="olaSub">Um pouco de luz para o seu dia.</p><a href="#caderno" style="display:inline-block;margin-top:10px;color:#fff;font-weight:600;border:1px solid rgb(255 255 255/.5);border-radius:999px;padding:6px 14px;text-decoration:none">Meu caderno espiritual</a></div>
 </header>
 <main>
 
@@ -56,8 +56,7 @@ textarea{font:16px var(--sans);width:100%;min-height:110px;padding:12px;border-r
   <div style="background:var(--warm);border-radius:12px;padding:14px;margin-top:12px"><span class="k">COMO AS TRÊS SE CONECTAM</span><p id="escR" style="margin:4px 0 0"></p></div>
   <label for="diario" class="k" style="display:block;margin-top:16px">MEU DIÁRIO DE HOJE</label>
   <textarea id="diario" placeholder="O que essas escrituras dizem para você hoje? Escreva uma impressão, uma pergunta ou uma decisão."></textarea>
-  <div class="row" style="justify-content:space-between;margin-top:6px"><span class="xs mut" id="dSt">Fica salvo só neste celular.</span><button class="btn" id="verDiario">Ver meu diário</button></div>
-  <div id="diarioLista" hidden style="margin-top:10px"></div>
+  <div class="row" style="justify-content:space-between;margin-top:6px"><span class="xs mut" id="dSt">Fica salvo só neste celular.</span><a class="btn" href="#caderno">Abrir meu caderno</a></div>
 </section>
 
 <section class="card" id="convite">
@@ -65,6 +64,9 @@ textarea{font:16px var(--sans);width:100%;min-height:110px;padding:12px;border-r
   <h2 id="cvT" style="font-size:24px;margin-top:4px"></h2><p id="cvD" class="mut" style="margin:6px 0 0"></p>
   <div id="cvDias" class="row" style="margin-top:14px"></div>
   <p class="xs mut" id="cvSt" style="margin:10px 0 0"></p>
+  <label for="cvNota" class="k" style="display:block;margin-top:16px">MINHAS ANOTAÇÕES DE HOJE SOBRE O CONVITE</label>
+  <textarea id="cvNota"></textarea>
+  <div class="row" style="justify-content:space-between;margin-top:6px"><span class="xs mut" id="cvNSt">Fica salvo só neste celular.</span><a class="btn" href="#caderno">Abrir meu caderno</a></div>
 </section>
 
 <style>.tr{list-style:none;margin:12px 0 0;padding:0}.tr li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}.tr li:last-child{border:0}
@@ -73,6 +75,20 @@ textarea{font:16px var(--sans);width:100%;min-height:110px;padding:12px;border-r
   <span class="k">MINHA JORNADA</span><h2 style="font-size:24px;margin-top:4px">Passos para se achegar a Cristo</h2>
   <p class="sm mut" style="margin:6px 0 0">Marque o que já faz parte da sua vida. Não é prova nem nota: é só para você ver o caminho.</p>
   <ol class="tr" id="tr"></ol>
+</section>
+
+<section class="card" id="caderno">
+  <span class="k">MEU CADERNO ESPIRITUAL</span><h2 style="font-size:24px;margin-top:4px">Tudo o que você escreveu</h2>
+  <details style="margin-top:10px;background:var(--warm);border-radius:12px;padding:12px 14px" open><summary style="cursor:pointer;font-weight:600">Por que escrever o que sentimos?</summary>
+   <div class="sm" style="margin-top:8px">
+    <p style="margin:0 0 8px">Quando escrevemos as impressões que recebemos — ao ler as escrituras, orar ou viver um convite — mostramos ao Senhor que damos valor ao que Ele nos ensina, e fica mais fácil reconhecer e receber novas impressões.</p>
+    <p style="margin:0 0 8px"><b>Um livro de lembranças.</b> Desde o princípio, os que invocavam a Deus mantinham <i>“um livro de recordações”</i>, escrito pelo espírito de inspiração (<a href="https://www.churchofjesuschrist.org/study/scriptures/pgp/moses/6?lang=por&id=p5#p5" target="_blank" rel="noopener">Moisés 6:5</a>).</p>
+    <p style="margin:0 0 8px"><b>Lembrar o que Deus já fez.</b> O Senhor lembrou Oliver Cowdery de uma resposta que ele já tinha recebido: <i>“Não dei paz a tua mente quanto ao assunto?”</i> (<a href="https://www.churchofjesuschrist.org/study/scriptures/dc-testament/dc/6?lang=por&id=p23#p23" target="_blank" rel="noopener">D&amp;C 6:23</a>). Seu caderno guarda essas respostas para os dias difíceis.</p>
+    <p style="margin:0 0 8px"><b>Ver a mão de Deus.</b> O presidente Henry B. Eyring contou que passou a escrever todas as noites, perguntando-se se tinha visto naquele dia a mão de Deus abençoar sua família — e passou a enxergá-la cada vez mais (<a href="https://www.churchofjesuschrist.org/study/general-conference/2007/10/o-remember-remember?lang=por" target="_blank" rel="noopener">“Oh! Lembrai-vos, Lembrai-vos”, 2007</a>).</p>
+    <p style="margin:0">Experimente hoje: escreva uma frase sobre algo bom que Deus fez por você.</p></div></details>
+  <div class="row" style="margin-top:14px"><button class="btn p" data-f="todos" aria-pressed="true">Tudo</button><button class="btn" data-f="diario" aria-pressed="false">Diário</button><button class="btn" data-f="convite" aria-pressed="false">Convites</button></div>
+  <div id="cadLista" style="margin-top:8px"></div>
+  <div class="row" style="justify-content:space-between;margin-top:10px"><span class="xs mut">Fica só neste celular. Se trocar de aparelho ou limpar o navegador, as anotações se perdem: copie de vez em quando.</span><button class="btn" id="cadCopiar">Copiar tudo</button></div>
 </section>
 
 <section class="card" id="ajuda">
@@ -202,9 +218,8 @@ $('#escP').onclick=()=>go(Math.max(0,cur()-1));$('#escN').onclick=()=>go(Math.mi
 car.onkeydown=e=>{if(e.key==='ArrowRight'){e.preventDefault();go(Math.min(2,cur()+1))}if(e.key==='ArrowLeft'){e.preventDefault();go(Math.max(0,cur()-1))}};
 /* ===== diário ===== */
 const D=L.get('diario',{}),ta=$('#diario');ta.value=D[t]?.texto||'';
-ta.oninput=()=>{clearTimeout(ta._t);ta._t=setTimeout(()=>{const d=L.get('diario',{});if(ta.value.trim())d[t]={tema:E.t,texto:ta.value};else delete d[t];L.set('diario',d);$('#dSt').textContent='Salvo neste celular ✓'},500)};
-$('#verDiario').onclick=()=>{const box=$('#diarioLista'),d=L.get('diario',{}),ks=Object.keys(d).sort().reverse();box.hidden=!box.hidden;
-  box.innerHTML=ks.length?ks.map(k=>`<div style="border-top:1px solid var(--line);padding:10px 0"><span class="xs mut">${esc(new Date(k+'T12:00').toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'}))} · ${esc(d[k].tema)}</span><p class="sm" style="margin:4px 0 0;white-space:pre-wrap">${esc(d[k].texto)}</p></div>`).join(''):'<p class="sm mut">Seu diário ainda está vazio.</p>'};
+ta.oninput=()=>{clearTimeout(ta._t);ta._t=setTimeout(()=>{const d=L.get('diario',{});if(ta.value.trim())d[t]={tema:E.t,texto:ta.value};else delete d[t];L.set('diario',d);$('#dSt').textContent='Salvo neste celular ✓';cad()},500)};
+
 /* ===== convite da semana ===== */
 const sem=Math.floor((dia()+3)/7),C=CONVITES[((sem%CONVITES.length)+CONVITES.length)%CONVITES.length];
 $('#cvT').textContent=C[0];$('#cvD').textContent=C[1];
@@ -214,6 +229,19 @@ const desenha=()=>{$('#cvDias').innerHTML=nomesD.map((n,i)=>{const d=new Date(in
   return `<button class="btn" data-k="${k}" aria-pressed="${on}"${fut?' disabled':''} style="min-width:58px;flex-direction:column;gap:0;${on?'background:var(--ok);color:#fff;border-color:var(--ok)':''}${fut?';opacity:.45':''}"><b>${n}</b><span class="xs">${d.getDate()}</span></button>`}).join('');
   $('#cvSt').textContent=feitos.length?`Você viveu este convite ${feitos.length} dia${feitos.length>1?'s':''} nesta semana. Continue!`:'Toque no dia em que viver o convite.'};
 desenha();$('#cvDias').onclick=e=>{const b=e.target.closest('button[data-k]');if(!b||b.disabled)return;const k=b.dataset.k,i=feitos.indexOf(k);i>=0?feitos.splice(i,1):feitos.push(k);L.set('conv:'+sem,feitos);desenha()};
+/* ===== anotações do convite ===== */
+const cn=$('#cvNota'),CN=L.get('cvnotas',{});cn.value=CN[t]?.texto||'';
+cn.placeholder=/grato|agradec/i.test(C[0])?'1. Sou grato por…\n2. Sou grato por…\n3. Sou grato por…':'Como foi viver este convite hoje? O que você sentiu ou aprendeu?';
+cn.oninput=()=>{clearTimeout(cn._t);cn._t=setTimeout(()=>{const d=L.get('cvnotas',{});if(cn.value.trim()){d[t]={convite:C[0],texto:cn.value};if(!feitos.includes(t)){feitos.push(t);L.set('conv:'+sem,feitos);desenha()}}else delete d[t];L.set('cvnotas',d);$('#cvNSt').textContent='Salvo neste celular ✓';cad()},500)};
+/* ===== caderno ===== */
+let filtro='todos';
+const dataBR=k=>new Date(k+'T12:00').toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const itens=()=>{const d=L.get('diario',{}),c=L.get('cvnotas',{});return[...Object.entries(d).map(([k,v])=>({k,tipo:'diario',titulo:'Diário · '+v.tema,texto:v.texto})),...Object.entries(c).map(([k,v])=>({k,tipo:'convite',titulo:'Convite · '+v.convite,texto:v.texto}))].filter(x=>filtro==='todos'||x.tipo===filtro).sort((a,b)=>b.k.localeCompare(a.k)||a.tipo.localeCompare(b.tipo))};
+function cad(){const L2=itens();$('#cadLista').innerHTML=L2.length?L2.map(x=>`<article style="border-top:1px solid var(--line);padding:12px 0"><span class="xs mut">${esc(dataBR(x.k))}</span><b class="sm" style="display:block;margin-top:2px;color:var(--pri)">${esc(x.titulo)}</b><p class="sm" style="margin:4px 0 0;white-space:pre-wrap">${esc(x.texto)}</p></article>`).join(''):'<p class="sm mut" style="margin:10px 0">Ainda não há anotações aqui. Escreva no diário das escrituras ou no convite da semana, e elas aparecem neste caderno.</p>'}
+document.querySelectorAll('#caderno [data-f]').forEach(b=>b.onclick=()=>{filtro=b.dataset.f;document.querySelectorAll('#caderno [data-f]').forEach(x=>{const on=x===b;x.setAttribute('aria-pressed',on);x.classList.toggle('p',on)});cad()});
+$('#cadCopiar').onclick=async()=>{const all=[...Object.entries(L.get('diario',{})).map(([k,v])=>`${dataBR(k)} — Diário (${v.tema})\n${v.texto}`),...Object.entries(L.get('cvnotas',{})).map(([k,v])=>`${dataBR(k)} — Convite (${v.convite})\n${v.texto}`)].sort().join('\n\n');
+  if(!all)return;try{await navigator.clipboard.writeText('Meu caderno espiritual\n\n'+all);$('#cadCopiar').textContent='Copiado ✓'}catch(e){$('#cadCopiar').textContent='Não foi possível copiar'}setTimeout(()=>$('#cadCopiar').textContent='Copiar tudo',2500)};
+cad();
 /* ===== jornada ===== */
 const J=L.get('jornada',{});const tr=()=>{$('#tr').innerHTML=JORNADA.map(([a,b],i)=>`<li><button aria-pressed="${!!J[i]}" data-i="${i}" aria-label="${esc(a)}">${J[i]?'✓':i+1}</button><span><b>${esc(a)}</b><span class="sm mut" style="display:block">${esc(b)}</span></span></li>`).join('')};
 tr();$('#tr').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=b.dataset.i;J[i]=!J[i];L.set('jornada',J);tr()};
