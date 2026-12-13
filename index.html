@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Ala Cidade Tiradentes II — Portal do Amigo</title>
+<title>Ala Cidade Tiradentes II · Portal do Amigo</title>
 <meta name="description" content="Escrituras do dia, convite da semana, sua jornada e materiais oficiais. Iniciativa independente de apoio local da Ala Cidade Tiradentes II.">
 <meta name="theme-color" content="#006184">
 <link rel="manifest" href="manifest.webmanifest">
@@ -81,10 +81,10 @@ textarea{font:16px var(--sans);width:100%;min-height:110px;padding:12px;border-r
   <span class="k">MEU CADERNO ESPIRITUAL</span><h2 style="font-size:24px;margin-top:4px">Tudo o que você escreveu</h2>
   <details style="margin-top:10px;background:var(--warm);border-radius:12px;padding:12px 14px" open><summary style="cursor:pointer;font-weight:600">Por que escrever o que sentimos?</summary>
    <div class="sm" style="margin-top:8px">
-    <p style="margin:0 0 8px">Quando escrevemos as impressões que recebemos — ao ler as escrituras, orar ou viver um convite — mostramos ao Senhor que damos valor ao que Ele nos ensina, e fica mais fácil reconhecer e receber novas impressões.</p>
+    <p style="margin:0 0 8px">Quando escrevemos as impressões que recebemos ao ler as escrituras, orar ou viver um convite, mostramos ao Senhor que damos valor ao que Ele nos ensina, e fica mais fácil reconhecer e receber novas impressões.</p>
     <p style="margin:0 0 8px"><b>Um livro de lembranças.</b> Desde o princípio, os que invocavam a Deus mantinham <i>“um livro de recordações”</i>, escrito pelo espírito de inspiração (<a href="https://www.churchofjesuschrist.org/study/scriptures/pgp/moses/6?lang=por&id=p5#p5" target="_blank" rel="noopener">Moisés 6:5</a>).</p>
     <p style="margin:0 0 8px"><b>Lembrar o que Deus já fez.</b> O Senhor lembrou Oliver Cowdery de uma resposta que ele já tinha recebido: <i>“Não dei paz a tua mente quanto ao assunto?”</i> (<a href="https://www.churchofjesuschrist.org/study/scriptures/dc-testament/dc/6?lang=por&id=p23#p23" target="_blank" rel="noopener">D&amp;C 6:23</a>). Seu caderno guarda essas respostas para os dias difíceis.</p>
-    <p style="margin:0 0 8px"><b>Ver a mão de Deus.</b> O presidente Henry B. Eyring contou que passou a escrever todas as noites, perguntando-se se tinha visto naquele dia a mão de Deus abençoar sua família — e passou a enxergá-la cada vez mais (<a href="https://www.churchofjesuschrist.org/study/general-conference/2007/10/o-remember-remember?lang=por" target="_blank" rel="noopener">“Oh! Lembrai-vos, Lembrai-vos”, 2007</a>).</p>
+    <p style="margin:0 0 8px"><b>Ver a mão de Deus.</b> O presidente Henry B. Eyring contou que passou a escrever todas as noites, perguntando-se se tinha visto naquele dia a mão de Deus abençoar sua família, e passou a enxergá-la cada vez mais (<a href="https://www.churchofjesuschrist.org/study/general-conference/2007/10/o-remember-remember?lang=por" target="_blank" rel="noopener">“Oh! Lembrai-vos, Lembrai-vos”, 2007</a>).</p>
     <p style="margin:0">Experimente hoje: escreva uma frase sobre algo bom que Deus fez por você.</p></div></details>
   <div class="row" style="margin-top:14px"><button class="btn p" data-f="todos" aria-pressed="true">Tudo</button><button class="btn" data-f="diario" aria-pressed="false">Diário</button><button class="btn" data-f="convite" aria-pressed="false">Convites</button></div>
   <div id="cadLista" style="margin-top:8px"></div>
@@ -111,10 +111,10 @@ textarea{font:16px var(--sans);width:100%;min-height:110px;padding:12px;border-r
 const WHATS_LIDERANCA=''; // número com DDD, ex.: '5511912345678'
 const VEM_SEGUE='https://www.churchofjesuschrist.org/study/come-follow-me?lang=por';
 const MATS=[
- ['Vem, e Segue-Me — lição da semana','Estudo das escrituras para a semana, para pessoas e famílias.',VEM_SEGUE],
+ ['Vem, e Segue-Me: lição da semana','Estudo das escrituras para a semana, para pessoas e famílias.',VEM_SEGUE],
  ['Escrituras online','Bíblia, Livro de Mórmon e demais escrituras.','https://www.churchofjesuschrist.org/study/scriptures?lang=por&platform=web'],
  ['Canal oficial no YouTube','Vídeos oficiais da Igreja.','https://www.youtube.com/churchofjesuschrist'],
- ['Natal — Seja a Luz do Mundo','Vídeos e ideias para celebrar Jesus Cristo.','https://www.churchofjesuschrist.org/welcome/christmas?lang=por'],
+ ['Natal: Seja a Luz do Mundo','Vídeos e ideias para celebrar Jesus Cristo.','https://www.churchofjesuschrist.org/welcome/christmas?lang=por'],
  ['Nossas crenças','O que acreditamos, em linguagem simples.','https://www.churchofjesuschrist.org/welcome/what-do-latter-day-saints-believe?lang=por'],
  ['Estudar o Livro de Mórmon','Conheça e estude o Livro de Mórmon.','https://www.churchofjesuschrist.org/comeuntochrist/lp/basic-beliefs/book-of-mormon?lang=por'],
  ['Converse com os missionários','Para quem quer conversar sobre Jesus Cristo.','https://www.churchofjesuschrist.org/welcome/meet-with-missionaries?lang=por'],
@@ -239,14 +239,14 @@ const dataBR=k=>new Date(k+'T12:00').toLocaleDateString('pt-BR',{weekday:'long',
 const itens=()=>{const d=L.get('diario',{}),c=L.get('cvnotas',{});return[...Object.entries(d).map(([k,v])=>({k,tipo:'diario',titulo:'Diário · '+v.tema,texto:v.texto})),...Object.entries(c).map(([k,v])=>({k,tipo:'convite',titulo:'Convite · '+v.convite,texto:v.texto}))].filter(x=>filtro==='todos'||x.tipo===filtro).sort((a,b)=>b.k.localeCompare(a.k)||a.tipo.localeCompare(b.tipo))};
 function cad(){const L2=itens();$('#cadLista').innerHTML=L2.length?L2.map(x=>`<article style="border-top:1px solid var(--line);padding:12px 0"><span class="xs mut">${esc(dataBR(x.k))}</span><b class="sm" style="display:block;margin-top:2px;color:var(--pri)">${esc(x.titulo)}</b><p class="sm" style="margin:4px 0 0;white-space:pre-wrap">${esc(x.texto)}</p></article>`).join(''):'<p class="sm mut" style="margin:10px 0">Ainda não há anotações aqui. Escreva no diário das escrituras ou no convite da semana, e elas aparecem neste caderno.</p>'}
 document.querySelectorAll('#caderno [data-f]').forEach(b=>b.onclick=()=>{filtro=b.dataset.f;document.querySelectorAll('#caderno [data-f]').forEach(x=>{const on=x===b;x.setAttribute('aria-pressed',on);x.classList.toggle('p',on)});cad()});
-$('#cadCopiar').onclick=async()=>{const all=[...Object.entries(L.get('diario',{})).map(([k,v])=>`${dataBR(k)} — Diário (${v.tema})\n${v.texto}`),...Object.entries(L.get('cvnotas',{})).map(([k,v])=>`${dataBR(k)} — Convite (${v.convite})\n${v.texto}`)].sort().join('\n\n');
+$('#cadCopiar').onclick=async()=>{const all=[...Object.entries(L.get('diario',{})).map(([k,v])=>`${dataBR(k)} · Diário (${v.tema})\n${v.texto}`),...Object.entries(L.get('cvnotas',{})).map(([k,v])=>`${dataBR(k)} · Convite (${v.convite})\n${v.texto}`)].sort().join('\n\n');
   if(!all)return;try{await navigator.clipboard.writeText('Meu caderno espiritual\n\n'+all);$('#cadCopiar').textContent='Copiado ✓'}catch(e){$('#cadCopiar').textContent='Não foi possível copiar'}setTimeout(()=>$('#cadCopiar').textContent='Copiar tudo',2500)};
 cad();
 /* ===== jornada ===== */
 const J=L.get('jornada',{});const tr=()=>{$('#tr').innerHTML=JORNADA.map(([a,b],i)=>`<li><button aria-pressed="${!!J[i]}" data-i="${i}" aria-label="${esc(a)}">${J[i]?'✓':i+1}</button><span><b>${esc(a)}</b><span class="sm mut" style="display:block">${esc(b)}</span></span></li>`).join('')};
 tr();$('#tr').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=b.dataset.i;J[i]=!J[i];L.set('jornada',J);tr()};
 /* ===== pedidos ===== */
-const assin=nome?`\n\n— ${nome}`:'';
+const assin=nome?`\n\n${nome}`:'';
 const wa=txt=>WHATS_LIDERANCA?`https://wa.me/${WHATS_LIDERANCA}?text=${encodeURIComponent(txt)}`:`https://wa.me/?text=${encodeURIComponent(txt)}`;
 $('#pedVisita').href=wa(`Olá! Gostaria de receber uma visita dos missionários da Ala Cidade Tiradentes II.${assin}`);
 $('#pedOracao').href=wa(`Olá! Gostaria de pedir uma oração por mim/minha família.${assin}`);
