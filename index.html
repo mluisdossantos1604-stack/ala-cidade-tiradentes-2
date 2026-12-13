@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ala Cidade Tiradentes II — Portal do Amigo</title>
+<meta name="description" content="Escrituras do dia, convite da semana, sua jornada e materiais oficiais. Iniciativa independente de apoio local da Ala Cidade Tiradentes II.">
+<meta name="theme-color" content="#006184">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ala CT II">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FAF8F5,#111518);--card:light-dark(#fff,#1A2024);--ink:light-dark(#1F2428,#ECEAE6);--mut:light-dark(#5B646D,#A3ACB4);--pri:light-dark(#006184,#62B7D8);--on:light-dark(#fff,#0b1a20);--gold:light-dark(#B08D57,#D6B47E);--line:light-dark(#E6E2DA,#2C343A);--warm:light-dark(#F4EEE3,#2A2419);--ok:light-dark(#2E7D4F,#6FCB94);--serif:'Lora',Georgia,serif;--sans:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;margin:0}
+a{color:var(--pri)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+header{background:var(--pri);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 20px 26px}
+header .w{max-width:760px;margin:auto;display:flex;gap:14px;align-items:center}
+header img{width:52px;height:52px;border-radius:14px;flex:none}
+header b{font:600 21px/1.2 var(--serif);display:block}header span{font-size:13px;opacity:.85}
+.ola{max-width:760px;margin:18px auto 0;padding:0 20px;color:#fff}
+.ola h1{font-size:clamp(28px,6vw,40px);color:#fff}.ola p{margin:6px 0 0;opacity:.9}
+main{max-width:760px;margin:auto;padding:0 16px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:16px}
+.k{font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--mut)}
+.btn{font:500 15px var(--sans);min-height:44px;padding:9px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.p{background:var(--pri);color:var(--on);border-color:var(--pri)}.btn.g{background:var(--gold);color:#1f1a10;border-color:var(--gold)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+textarea{font:16px var(--sans);width:100%;min-height:110px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--warm);color:var(--mut)}
+.mut{color:var(--mut)}.sm{font-size:14px}.xs{font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <div class="w"><img src="icon-192.png" alt=""><div><b>Ala Cidade Tiradentes II</b><span>Portal do Amigo · iniciativa independente de apoio local</span></div></div>
+  <div class="ola"><h1 id="ola">Que bom ter você aqui</h1><p id="olaSub">Um pouco de luz para o seu dia.</p></div>
+</header>
+<main>
+
+<style>.esc{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:12px}.esc::-webkit-scrollbar{display:none}
+.es{flex:0 0 100%;scroll-snap-align:start;border-left:5px solid var(--gold);background:var(--bg);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.es blockquote{margin:0;font:italic 500 clamp(19px,4.6vw,24px)/1.35 var(--serif)}.es cite{font:600 15px var(--sans);font-style:normal;color:var(--pri)}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:10px}.dots button{width:11px;height:11px;padding:0;border-radius:50%;border:0;background:var(--line);cursor:pointer}.dots button.on{background:var(--pri)}</style>
+<section class="card" id="escrituras">
+  <div class="row" style="justify-content:space-between"><div><span class="k" id="escK">ESCRITURAS DO DIA</span><h2 id="escT" style="font-size:26px;margin-top:2px"></h2></div>
+  <div class="row"><button class="btn" id="escP" aria-label="Anterior">←</button><button class="btn" id="escN" aria-label="Próxima">→</button></div></div>
+  <div class="esc" id="esc" tabindex="0"></div><div class="dots" id="dots"></div>
+  <div style="background:var(--warm);border-radius:12px;padding:14px;margin-top:12px"><span class="k">COMO AS TRÊS SE CONECTAM</span><p id="escR" style="margin:4px 0 0"></p></div>
+  <label for="diario" class="k" style="display:block;margin-top:16px">MEU DIÁRIO DE HOJE</label>
+  <textarea id="diario" placeholder="O que essas escrituras dizem para você hoje? Escreva uma impressão, uma pergunta ou uma decisão."></textarea>
+  <div class="row" style="justify-content:space-between;margin-top:6px"><span class="xs mut" id="dSt">Fica salvo só neste celular.</span><button class="btn" id="verDiario">Ver meu diário</button></div>
+  <div id="diarioLista" hidden style="margin-top:10px"></div>
+</section>
+
+<section class="card" id="convite">
+  <span class="k">CONVITE DA SEMANA</span>
+  <h2 id="cvT" style="font-size:24px;margin-top:4px"></h2><p id="cvD" class="mut" style="margin:6px 0 0"></p>
+  <div id="cvDias" class="row" style="margin-top:14px"></div>
+  <p class="xs mut" id="cvSt" style="margin:10px 0 0"></p>
+</section>
+
+<style>.tr{list-style:none;margin:12px 0 0;padding:0}.tr li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}.tr li:last-child{border:0}
+.tr button{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 14px var(--sans);cursor:pointer}.tr button[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}</style>
+<section class="card" id="jornada">
+  <span class="k">MINHA JORNADA</span><h2 style="font-size:24px;margin-top:4px">Passos para se achegar a Cristo</h2>
+  <p class="sm mut" style="margin:6px 0 0">Marque o que já faz parte da sua vida. Não é prova nem nota: é só para você ver o caminho.</p>
+  <ol class="tr" id="tr"></ol>
+</section>
+
+<section class="card" id="ajuda">
+  <span class="k">PRECISA DE ALGO?</span><h2 style="font-size:24px;margin-top:4px">Estamos aqui por você</h2>
+  <div class="row" style="margin-top:12px"><a class="btn p" id="pedVisita" target="_blank" rel="noopener">Quero uma visita dos missionários</a><a class="btn g" id="pedOracao" target="_blank" rel="noopener">Peço uma oração</a><a class="btn" id="pedDuvida" target="_blank" rel="noopener">Tenho uma pergunta</a></div>
+  <p class="xs mut" style="margin:10px 0 0">Abre o WhatsApp com a mensagem pronta para a liderança da ala. Nada é enviado sem você tocar em enviar.</p>
+</section>
+
+<section class="card" id="materiais">
+  <span class="k">PARA CONHECER MAIS</span><h2 style="font-size:24px;margin-top:4px">Materiais oficiais da Igreja</h2>
+  <div id="mats" style="margin-top:8px"></div>
+</section>
+
+<p class="xs mut" style="margin:22px 4px 0;text-align:center">Iniciativa independente de apoio local da Ala Cidade Tiradentes II (São Paulo - SP). Não é um site oficial de A Igreja de Jesus Cristo dos Santos dos Últimos Dias. Seus registros neste portal ficam somente no seu aparelho.</p>
+</main>
+
+<script>
+{
+/* ===== Configuração (a liderança edita aqui) ===== */
+const WHATS_LIDERANCA=''; // número com DDD, ex.: '5511912345678'
+const VEM_SEGUE='https://www.churchofjesuschrist.org/study/come-follow-me?lang=por';
+const MATS=[
+ ['Vem, e Segue-Me — lição da semana','Estudo das escrituras para a semana, para pessoas e famílias.',VEM_SEGUE],
+ ['Escrituras online','Bíblia, Livro de Mórmon e demais escrituras.','https://www.churchofjesuschrist.org/study/scriptures?lang=por&platform=web'],
+ ['Canal oficial no YouTube','Vídeos oficiais da Igreja.','https://www.youtube.com/churchofjesuschrist'],
+ ['Natal — Seja a Luz do Mundo','Vídeos e ideias para celebrar Jesus Cristo.','https://www.churchofjesuschrist.org/welcome/christmas?lang=por'],
+ ['Nossas crenças','O que acreditamos, em linguagem simples.','https://www.churchofjesuschrist.org/welcome/what-do-latter-day-saints-believe?lang=por'],
+ ['Estudar o Livro de Mórmon','Conheça e estude o Livro de Mórmon.','https://www.churchofjesuschrist.org/comeuntochrist/lp/basic-beliefs/book-of-mormon?lang=por'],
+ ['Converse com os missionários','Para quem quer conversar sobre Jesus Cristo.','https://www.churchofjesuschrist.org/welcome/meet-with-missionaries?lang=por'],
+ ['Encontre uma capela','Endereço e horário das reuniões.','https://www.churchofjesuschrist.org/welcome/find-a-church?lang=por']];
+const CONVITES=[
+ ['Orar de manhã e à noite','Converse com o Pai Celestial ao acordar e antes de dormir. Agradeça e peça ajuda pelo nome.'],
+ ['Ler um capítulo do Livro de Mórmon por dia','Comece por 1 Néfi 1 ou continue de onde parou. Anote uma frase que tocar você.'],
+ ['Ir à reunião sacramental no domingo','Sente-se perto de alguém conhecido. Observe como se sente durante o sacramento.'],
+ ['Fazer algo bom por alguém em silêncio','Um gesto simples por dia, sem contar para ninguém.'],
+ ['Perguntar a Deus se o Livro de Mórmon é verdadeiro','Leia Morôni 10:3–5 e faça essa pergunta com sinceridade.'],
+ ['Guardar o domingo para Deus','Reserve o dia para família, descanso, Igreja e coisas que aproximam você de Cristo.'],
+ ['Conversar com os missionários','Convide-os para uma visita ou converse por vídeo sobre suas perguntas.'],
+ ['Agradecer por escrito','Escreva três coisas pelas quais é grato a cada dia desta semana.'],
+ ['Orar em família','Reúna quem mora com você para uma oração curta, uma vez por dia.'],
+ ['Ouvir uma mensagem dos profetas','Assista a um discurso da conferência geral no site ou no YouTube oficial.'],
+ ['Perdoar alguém','Ore por uma pessoa com quem você tem mágoa e peça ajuda para perdoar.'],
+ ['Compartilhar uma escritura','Envie a alguém a escritura do dia que mais tocou você.']];
+const JORNADA=[
+ ['Orar ao Pai Celestial','Conversar com Deus em nome de Jesus Cristo.'],
+ ['Ler o Livro de Mórmon','Conhecer o testemunho de Jesus Cristo que ele traz.'],
+ ['Ir a uma reunião da Igreja','Conhecer a ala e tomar parte na adoração.'],
+ ['Conversar com os missionários','Aprender o evangelho restaurado no seu ritmo.'],
+ ['Ter fé em Jesus Cristo e arrepender-se','Confiar Nele e mudar para melhor a cada dia.'],
+ ['Ser batizado e confirmado','Fazer convênio com Deus e receber o dom do Espírito Santo.'],
+ ['Perseverar com alegria','Tomar o sacramento, servir e seguir no caminho do convênio.']];
+const ESC=[
+ {t:'O amor de Deus',r:'Tudo começa no amor do Pai: Ele deu Seu Filho, derrama Seu amor em nosso coração e vê grande valor em cada alma. Quem precisa sentir esse amor por meu intermédio?',v:[
+  ['Bíblia','João 3:16','Porque Deus amou o mundo de tal maneira, que deu o seu Filho Unigênito…','nt/john/3?lang=por&id=p16#p16'],
+  ['Livro de Mórmon','1 Néfi 11:22','Sim, é o amor de Deus, que se derrama no coração dos filhos dos homens…','bofm/1-ne/11?lang=por&id=p22#p22'],
+  ['Doutrina e Convênios','D&C 18:10','Lembrai-vos de que o valor das almas é grande à vista de Deus;','dc-testament/dc/18?lang=por&id=p10#p10']]},
+ {t:'Vinde a Cristo',r:'Por amor, o Salvador nos convida: Ele chama, o profeta insiste, e o Senhor promete se achegar a quem se achega a Ele. A quem posso estender esse convite?',v:[
+  ['Bíblia','Mateus 11:28','Vinde a mim, todos os que estais cansados e oprimidos, e eu vos aliviarei.','nt/matt/11?lang=por&id=p28#p28'],
+  ['Livro de Mórmon','Ômni 1:26','E agora, meus queridos irmãos, quisera que viésseis a Cristo…','bofm/omni/1?lang=por&id=p26#p26'],
+  ['Doutrina e Convênios','D&C 88:63','Achegai-vos a mim e achegar-me-ei a vós…','dc-testament/dc/88?lang=por&id=p63#p63']]},
+ {t:'Fé em Jesus Cristo',r:'Quem aceita o convite dá o primeiro passo com fé: confiar no que ainda não vê, sem precisar saber tudo. Que pequeno passo de fé posso dar hoje?',v:[
+  ['Bíblia','Hebreus 11:1','Ora, a fé é o firme fundamento das coisas que se esperam, e a prova das coisas que não se veem.','nt/heb/11?lang=por&id=p1#p1'],
+  ['Livro de Mórmon','Alma 32:21','…fé não é ter um perfeito conhecimento das coisas…','bofm/alma/32?lang=por&id=p21#p21'],
+  ['Doutrina e Convênios','D&C 8:10','Lembra-te de que sem fé nada podes fazer…','dc-testament/dc/8?lang=por&id=p10#p10']]},
+ {t:'Arrependimento e perdão',r:'A fé nos leva a mudar. E a promessa do Senhor é clara nas três escrituras: Ele perdoa sempre que nos arrependemos, e não Se lembra mais. O que posso entregar a Ele hoje?',v:[
+  ['Bíblia','Isaías 1:18','Vinde agora, e argui-me, diz o Senhor; ainda que os vossos pecados sejam como a escarlata…','ot/isa/1?lang=por&id=p18#p18'],
+  ['Livro de Mórmon','Mosias 26:30','Sim, e tantas vezes quantas o meu povo se arrepender, perdoá-lo-ei de suas ofensas contra mim.','bofm/mosiah/26?lang=por&id=p30#p30'],
+  ['Doutrina e Convênios','D&C 58:42','Eis que aquele que se arrependeu de seus pecados é perdoado e eu, o Senhor, deles não mais me lembro.','dc-testament/dc/58?lang=por&id=p42#p42']]},
+ {t:'O batismo, uma porta',r:'Depois do arrependimento vem o convênio: seguir o exemplo do Salvador e entrar pela porta do batismo com humildade. Quem está se preparando e precisa do meu apoio?',v:[
+  ['Bíblia','Atos 2:38','E disse-lhes Pedro: Arrependei-vos, e cada um de vós seja batizado em nome de Jesus Cristo…','nt/acts/2?lang=por&id=p38#p38'],
+  ['Livro de Mórmon','2 Néfi 31:17','Portanto, fazei as coisas que eu vos disse ter visto vosso Senhor e Redentor fazer;','bofm/2-ne/31?lang=por&id=p17#p17'],
+  ['Doutrina e Convênios','D&C 20:37','Todos aqueles que se humilharem perante Deus e desejarem ser batizados…','dc-testament/dc/20?lang=por&id=p37#p37']]},
+ {t:'O dom do Espírito Santo',r:'Após o batismo, o Espírito Santo passa a guiar: ilumina a mente, revela a verdade e produz frutos como alegria e paz. Que fruto do Espírito quero cultivar?',v:[
+  ['Bíblia','Gálatas 5:22','Mas o fruto do Espírito é caridade, alegria, paz, longanimidade, benignidade, bondade, fé, mansidão, temperança.','nt/gal/5?lang=por&id=p22#p22'],
+  ['Livro de Mórmon','Morôni 10:5','E pelo poder do Espírito Santo podeis saber a verdade de todas as coisas.','bofm/moro/10?lang=por&id=p5#p5'],
+  ['Doutrina e Convênios','D&C 11:13','Dar-te-ei do meu Espírito, o qual iluminará tua mente e encher-te-á a alma de alegria;','dc-testament/dc/11?lang=por&id=p13#p13']]},
+ {t:'Orar sempre',r:'Para manter o Espírito conosco, oramos: pedimos sabedoria, não desistimos e recebemos Suas bênçãos. Por quem posso orar pelo nome hoje?',v:[
+  ['Bíblia','Tiago 1:5','E se algum de vós tem falta de sabedoria, peça-a a Deus, que a todos dá liberalmente, sem repreensão, e ser-lhe-á dada.','nt/james/1?lang=por&id=p5#p5'],
+  ['Livro de Mórmon','2 Néfi 32:9','Mas eis que vos digo que deveis orar sempre e não desfalecer…','bofm/2-ne/32?lang=por&id=p9#p9'],
+  ['Doutrina e Convênios','D&C 19:38','Ora sempre e derramarei meu Espírito sobre ti e grande será tua bênção…','dc-testament/dc/19?lang=por&id=p38#p38']]},
+ {t:'Paz e esperança',r:'Quem ora recebe uma paz diferente da do mundo, e essa paz vira esperança firme e coragem para não temer. Com quem posso compartilhar essa esperança?',v:[
+  ['Bíblia','João 14:27','Deixo-vos a paz, a minha paz vos dou; não vô-la dou como o mundo a dá. Não se turbe o vosso coração, nem se atemorize.','nt/john/14?lang=por&id=p27#p27'],
+  ['Livro de Mórmon','Éter 12:4','Portanto, todos os que creem em Deus podem, com segurança, esperar por um mundo melhor…','bofm/ether/12?lang=por&id=p4#p4'],
+  ['Doutrina e Convênios','D&C 6:36','Buscai-me em cada pensamento; não duvideis, não temais.','dc-testament/dc/6?lang=por&id=p36#p36']]},
+ {t:'Alegria e gratidão',r:'A paz de Cristo se transforma em alegria completa, o propósito para o qual existimos, e a resposta natural é agradecer em todas as coisas. Pelo que sou grato hoje?',v:[
+  ['Bíblia','João 15:11','Tenho-vos dito essas coisas, para que a minha alegria permaneça em vós, e a vossa alegria seja completa.','nt/john/15?lang=por&id=p11#p11'],
+  ['Livro de Mórmon','2 Néfi 2:25','Adão caiu para que os homens existissem; e os homens existem para que tenham alegria.','bofm/2-ne/2?lang=por&id=p25#p25'],
+  ['Doutrina e Convênios','D&C 59:7','Agradecerás ao Senhor teu Deus em todas as coisas.','dc-testament/dc/59?lang=por&id=p7#p7']]},
+ {t:'O lar centralizado em Cristo',r:'Essa alegria cresce primeiro em casa: escolher servir ao Senhor em família e ensinar os filhos a andar na luz e na verdade. Que hábito simples pode fortalecer meu lar?',v:[
+  ['Bíblia','Josué 24:15','…porém eu e a minha casa serviremos ao Senhor.','ot/josh/24?lang=por&id=p15#p15'],
+  ['Livro de Mórmon','Mosias 4:15','Ensiná-los-eis, porém, a andarem nos caminhos da verdade e da sobriedade…','bofm/mosiah/4?lang=por&id=p15#p15'],
+  ['Doutrina e Convênios','D&C 93:40','Eu, porém, ordenei que criásseis vossos filhos em luz e verdade.','dc-testament/dc/93?lang=por&id=p40#p40']]},
+ {t:'Ministrar ao próximo',r:'Do lar, o amor se estende aos outros: servir ao menor é servir ao Senhor, chorar com quem chora e erguer quem está cansado. Quem posso visitar ou ajudar esta semana?',v:[
+  ['Bíblia','Mateus 25:40','Em verdade vos digo que, quando o fizestes a um destes meus pequeninos irmãos…','nt/matt/25?lang=por&id=p40#p40'],
+  ['Livro de Mórmon','Mosias 18:9','Sim, e estais dispostos a chorar com os que choram;','bofm/mosiah/18?lang=por&id=p9#p9'],
+  ['Doutrina e Convênios','D&C 81:5','…socorre os fracos, ergue as mãos que pendem…','dc-testament/dc/81?lang=por&id=p5#p5']]},
+ {t:'Seja a luz do mundo',r:'Quem segue a Cristo recebe Sua luz, e quem recebe luz é chamado a levantá-la para os outros. Assim o ciclo recomeça: o amor de Deus chega a mais alguém por meio de nós.',v:[
+  ['Bíblia','João 8:12','Eu sou a luz do mundo; quem me segue não andará em trevas…','nt/john/8?lang=por&id=p12#p12'],
+  ['Livro de Mórmon','3 Néfi 18:24','Portanto, levantai vossa luz para que brilhe perante o mundo.','bofm/3-ne/18?lang=por&id=p24#p24'],
+  ['Doutrina e Convênios','D&C 50:24','Aquilo que é de Deus é luz; e aquele que recebe luz e persevera em Deus recebe mais luz…','dc-testament/dc/50?lang=por&id=p24#p24']]}];
+const ESC_URL='https://www.churchofjesuschrist.org/study/scriptures/';
+/* ===== utilidades ===== */
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L={get(k,d){try{const v=localStorage.getItem('ala2:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('ala2:'+k,JSON.stringify(v))}catch(e){}}};
+const p2=n=>String(n).padStart(2,'0');
+const hoje=()=>{const d=new Date();return `${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`};
+const dia=()=>Math.floor((Date.now()-13*36e5)/864e5);
+/* ===== nome personalizado: link ?n=Nome ===== */
+const qs=new URLSearchParams(location.search);const nq=(qs.get('n')||'').trim().slice(0,40);
+if(nq)L.set('nome',nq.split(/\s+/)[0]);const nome=L.get('nome','');
+if(nome){$('#ola').textContent=`Olá, ${nome}!`;}
+const h=new Date().getHours();$('#olaSub').textContent=(h<12?'Bom dia':h<18?'Boa tarde':'Boa noite')+'. Um pouco de luz para o seu dia.';
+/* ===== constância ===== */
+const vis=L.get('visitas',[]);const t=hoje();if(vis[vis.length-1]!==t){vis.push(t);L.set('visitas',vis.slice(-400))}
+let seq=1;for(let i=vis.length-1;i>0;i--){const a=new Date(vis[i]),b=new Date(vis[i-1]);if((a-b)/864e5===1)seq++;else break}
+/* ===== escrituras do dia ===== */
+const idx=((dia()%ESC.length)+ESC.length)%ESC.length,E=ESC[idx];
+$('#escT').textContent=E.t;$('#escR').textContent=E.r;
+$('#escK').textContent=`ESCRITURAS DO DIA · ${seq>1?seq+' dias seguidos com você':'muda todo dia às 10h'}`;
+$('#esc').innerHTML=E.v.map(([l,ref,tx,u])=>`<article class="es"><span class="chip" style="align-self:flex-start">${esc(l)}</span><blockquote>“${esc(tx)}”</blockquote><cite>${esc(ref)}</cite><a class="sm" href="${esc(ESC_URL+u)}" target="_blank" rel="noopener">Ler o versículo completo</a></article>`).join('');
+$('#dots').innerHTML=E.v.map((_,i)=>`<button aria-label="Ir para ${i+1}" data-i="${i}"${i?'':' class="on"'}></button>`).join('');
+const car=$('#esc'),go=i=>car.scrollTo({left:i*car.clientWidth,behavior:'smooth'}),cur=()=>Math.round(car.scrollLeft/car.clientWidth);
+car.addEventListener('scroll',()=>{clearTimeout(car._t);car._t=setTimeout(()=>document.querySelectorAll('#dots button').forEach((d,k)=>d.classList.toggle('on',k===cur())),80)});
+$('#dots').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+$('#escP').onclick=()=>go(Math.max(0,cur()-1));$('#escN').onclick=()=>go(Math.min(2,cur()+1));
+car.onkeydown=e=>{if(e.key==='ArrowRight'){e.preventDefault();go(Math.min(2,cur()+1))}if(e.key==='ArrowLeft'){e.preventDefault();go(Math.max(0,cur()-1))}};
+/* ===== diário ===== */
+const D=L.get('diario',{}),ta=$('#diario');ta.value=D[t]?.texto||'';
+ta.oninput=()=>{clearTimeout(ta._t);ta._t=setTimeout(()=>{const d=L.get('diario',{});if(ta.value.trim())d[t]={tema:E.t,texto:ta.value};else delete d[t];L.set('diario',d);$('#dSt').textContent='Salvo neste celular ✓'},500)};
+$('#verDiario').onclick=()=>{const box=$('#diarioLista'),d=L.get('diario',{}),ks=Object.keys(d).sort().reverse();box.hidden=!box.hidden;
+  box.innerHTML=ks.length?ks.map(k=>`<div style="border-top:1px solid var(--line);padding:10px 0"><span class="xs mut">${esc(new Date(k+'T12:00').toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'}))} · ${esc(d[k].tema)}</span><p class="sm" style="margin:4px 0 0;white-space:pre-wrap">${esc(d[k].texto)}</p></div>`).join(''):'<p class="sm mut">Seu diário ainda está vazio.</p>'};
+/* ===== convite da semana ===== */
+const sem=Math.floor((dia()+3)/7),C=CONVITES[((sem%CONVITES.length)+CONVITES.length)%CONVITES.length];
+$('#cvT').textContent=C[0];$('#cvD').textContent=C[1];
+const ini=new Date();ini.setDate(ini.getDate()-((ini.getDay()+6)%7));const feitos=L.get('conv:'+sem,[]);
+const nomesD=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
+const desenha=()=>{$('#cvDias').innerHTML=nomesD.map((n,i)=>{const d=new Date(ini);d.setDate(ini.getDate()+i);const k=`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`,on=feitos.includes(k),fut=k>t;
+  return `<button class="btn" data-k="${k}" aria-pressed="${on}"${fut?' disabled':''} style="min-width:58px;flex-direction:column;gap:0;${on?'background:var(--ok);color:#fff;border-color:var(--ok)':''}${fut?';opacity:.45':''}"><b>${n}</b><span class="xs">${d.getDate()}</span></button>`}).join('');
+  $('#cvSt').textContent=feitos.length?`Você viveu este convite ${feitos.length} dia${feitos.length>1?'s':''} nesta semana. Continue!`:'Toque no dia em que viver o convite.'};
+desenha();$('#cvDias').onclick=e=>{const b=e.target.closest('button[data-k]');if(!b||b.disabled)return;const k=b.dataset.k,i=feitos.indexOf(k);i>=0?feitos.splice(i,1):feitos.push(k);L.set('conv:'+sem,feitos);desenha()};
+/* ===== jornada ===== */
+const J=L.get('jornada',{});const tr=()=>{$('#tr').innerHTML=JORNADA.map(([a,b],i)=>`<li><button aria-pressed="${!!J[i]}" data-i="${i}" aria-label="${esc(a)}">${J[i]?'✓':i+1}</button><span><b>${esc(a)}</b><span class="sm mut" style="display:block">${esc(b)}</span></span></li>`).join('')};
+tr();$('#tr').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=b.dataset.i;J[i]=!J[i];L.set('jornada',J);tr()};
+/* ===== pedidos ===== */
+const assin=nome?`\n\n— ${nome}`:'';
+const wa=txt=>WHATS_LIDERANCA?`https://wa.me/${WHATS_LIDERANCA}?text=${encodeURIComponent(txt)}`:`https://wa.me/?text=${encodeURIComponent(txt)}`;
+$('#pedVisita').href=wa(`Olá! Gostaria de receber uma visita dos missionários da Ala Cidade Tiradentes II.${assin}`);
+$('#pedOracao').href=wa(`Olá! Gostaria de pedir uma oração por mim/minha família.${assin}`);
+$('#pedDuvida').href=wa(`Olá! Tenho uma pergunta sobre o evangelho de Jesus Cristo:${assin}`);
+/* ===== materiais ===== */
+$('#mats').innerHTML=MATS.map(([ti,de,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener" style="display:block;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit"><b style="color:var(--pri)">${esc(ti)}</b><span class="sm mut" style="display:block">${esc(de)}</span></a>`).join('');
+/* ===== PWA ===== */
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
