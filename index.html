@@ -110,14 +110,18 @@ textarea{font:16px var(--sans);width:100%;min-height:110px;padding:12px;border-r
   <label class="f">Sua organização na ala (se for membro)<select id="i-org"><option value="">Não se aplica</option><option>Presidência do Quórum de Élderes</option><option>Sociedade de Socorro</option><option>Presidência das Moças</option><option>Presidência dos Rapazes</option><option>Presidência da Primária</option><option>Bispado</option><option>Líder da Missão da Ala e Missionários de Ala</option></select></label>
   <label class="f">Seu WhatsApp, para os missionários combinarem com você<input id="i-meutel" inputmode="tel"></label>
   <label class="ck"><input type="checkbox" id="i-junto"> Posso acompanhar os missionários na visita</label>
+  <h3>Para quem enviar</h3>
+  <label class="f">Missionários de tempo integral da ala<select id="i-dupla"></select></label>
+  <p class="xs mut" style="margin:6px 0 0">Os missionários recebem a indicação, entram em contato e compartilham com a liderança da ala na reunião de coordenação.</p>
   <div class="row" style="margin-top:16px"><a class="btn p" id="i-enviar" target="_blank" rel="noopener" href="#indicar">Enviar indicação pelo WhatsApp</a></div>
   <p class="xs mut" id="i-st" style="margin:8px 0 0">Use só o primeiro nome e um ponto de referência. Nada fica guardado neste portal.</p>
 </section>
 
 <section class="card" id="ajuda">
   <span class="k">PRECISA DE ALGO?</span><h2 style="font-size:24px;margin-top:4px">Estamos aqui por você</h2>
+  <label style="display:block;font-size:13px;color:var(--mut);font-weight:500;margin-top:10px">Falar com<select id="a-dupla" style="font:16px var(--sans);width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;margin-top:4px"></select></label>
   <div class="row" style="margin-top:12px"><a class="btn p" id="pedVisita" target="_blank" rel="noopener">Quero uma visita dos missionários</a><a class="btn g" id="pedOracao" target="_blank" rel="noopener">Peço uma oração</a><a class="btn" id="pedDuvida" target="_blank" rel="noopener">Tenho uma pergunta</a></div>
-  <p class="xs mut" style="margin:10px 0 0">Abre o WhatsApp com a mensagem pronta para a liderança da ala. Nada é enviado sem você tocar em enviar.</p>
+  <p class="xs mut" style="margin:10px 0 0">Abre o WhatsApp dos missionários com a mensagem pronta. Nada é enviado sem você tocar em enviar.</p>
 </section>
 
 <section class="card" id="materiais">
@@ -132,6 +136,7 @@ textarea{font:16px var(--sans);width:100%;min-height:110px;padding:12px;border-r
 {
 /* ===== Configuração (a liderança edita aqui) ===== */
 const WHATS_LIDERANCA=''; // número com DDD, ex.: '5511912345678'
+const DUPLAS=[['Élderes de Tiradentes 2','5511932175361'],['Missionários de Tiradentes 2B','5511969314063']]; // missionários de tempo integral da ala
 const VEM_SEGUE='https://www.churchofjesuschrist.org/study/come-follow-me?lang=por';
 const MATS=[
  ['Vem, e Segue-Me: lição da semana','Estudo das escrituras para a semana, para pessoas e famílias.',VEM_SEGUE],
@@ -270,10 +275,15 @@ const J=L.get('jornada',{});const tr=()=>{$('#tr').innerHTML=JORNADA.map(([a,b],
 tr();$('#tr').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=b.dataset.i;J[i]=!J[i];L.set('jornada',J);tr()};
 /* ===== pedidos ===== */
 const assin=nome?`\n\n${nome}`:'';
-const wa=txt=>WHATS_LIDERANCA?`https://wa.me/${WHATS_LIDERANCA}?text=${encodeURIComponent(txt)}`:`https://wa.me/?text=${encodeURIComponent(txt)}`;
-$('#pedVisita').href=wa(`Olá! Gostaria de receber uma visita dos missionários da Ala Cidade Tiradentes II.${assin}`);
+const optsD=DUPLAS.map(([n],i)=>`<option value="${i}">${esc(n)}</option>`).join('');$('#a-dupla').innerHTML=optsD;$('#i-dupla').innerHTML=optsD;
+const dsel=L.get('dupla','0');$('#a-dupla').value=dsel;$('#i-dupla').value=dsel;
+const numD=sel=>DUPLAS[+($(sel).value)||0]?.[1]||WHATS_LIDERANCA;
+const waTo=(num,txt)=>num?`https://wa.me/${num}?text=${encodeURIComponent(txt)}`:`https://wa.me/?text=${encodeURIComponent(txt)}`;
+const wa=txt=>waTo(numD('#a-dupla'),txt);
+const pedidos=()=>{$('#pedVisita').href=wa(`Olá! Gostaria de receber uma visita dos missionários da Ala Cidade Tiradentes II.${assin}`);
 $('#pedOracao').href=wa(`Olá! Gostaria de pedir uma oração por mim/minha família.${assin}`);
-$('#pedDuvida').href=wa(`Olá! Tenho uma pergunta sobre o evangelho de Jesus Cristo:${assin}`);
+$('#pedDuvida').href=wa(`Olá! Tenho uma pergunta sobre o evangelho de Jesus Cristo:${assin}`)};pedidos();
+$('#a-dupla').onchange=()=>{L.set('dupla',$('#a-dupla').value);pedidos()};
 /* ===== indicação ===== */
 const ICRIT=[['interesse','Demonstrou interesse em conhecer Jesus Cristo ou a Igreja'],['aceitaVisita','Aceita receber a visita dos missionários'],['oracao','Pediu oração ou ajuda espiritual'],['amigoMembro','Tem amigo ou familiar membro que pode acompanhar'],['visitou','Já foi a uma reunião ou atividade da Igreja'],['livro','Recebeu ou leu o Livro de Mórmon'],['disponivel','Tem horário livre nos próximos dias'],['naArea','Mora na área da ala']];
 $('#i-crit').innerHTML=ICRIT.map(([k,l])=>`<label class="ck"><input type="checkbox" class="i-c" value="${k}"> ${esc(l)}</label>`).join('');
@@ -283,8 +293,8 @@ const msgInd=()=>{const cr=[...document.querySelectorAll('.i-c:checked')].map(c=
   return ['📋 *INDICAÇÃO · Portal do Amigo*','§',`*Indicado:* ${v('#i-nome')}`,v('#i-reg')&&`*Região:* ${v('#i-reg')}`,v('#i-hor')&&`*Melhor horário:* ${v('#i-hor')}`,v('#i-tel')&&`*WhatsApp do indicado:* ${v('#i-tel')}`,
    `*Sabe da indicação:* ${$('#i-ciente').checked?'Sim':'Não'}`,cr.length&&`*O que sabemos:*\n${cr.map(c=>'• '+c).join('\n')}`,v('#i-obs')&&`*Observações:* ${v('#i-obs')}`,'§',
    `*Indicado por:* ${v('#i-por')||'(sem nome)'}`,`*Relação:* ${v('#i-rel')}`,v('#i-org')&&`*Organização:* ${v('#i-org')}`,v('#i-meutel')&&`*WhatsApp de quem indicou:* ${v('#i-meutel')}`,
-   `*Pode acompanhar a visita:* ${$('#i-junto').checked?'Sim':'Não'}`].filter(Boolean).map(x=>x==='§'?'':x).join('\n')};
-const atuInd=()=>{const ok=v('#i-nome')&&v('#i-por');const b=$('#i-enviar');b.href=ok?wa(msgInd()):'#indicar';b.style.opacity=ok?1:.5;$('#i-st').textContent=ok?'Toque para abrir o WhatsApp com a indicação pronta.':'Preencha pelo menos o nome de quem você indica e o seu nome.'};
+   `*Pode acompanhar a visita:* ${$('#i-junto').checked?'Sim':'Não'}`,'§',`*Enviado para:* ${DUPLAS[+$('#i-dupla').value||0][0]}`].filter(Boolean).map(x=>x==='§'?'':x).join('\n')};
+const atuInd=()=>{const ok=v('#i-nome')&&v('#i-por');const b=$('#i-enviar');b.href=ok?waTo(numD('#i-dupla'),msgInd()):'#indicar';b.style.opacity=ok?1:.5;$('#i-st').textContent=ok?'Toque para abrir o WhatsApp com a indicação pronta.':'Preencha pelo menos o nome de quem você indica e o seu nome.'};
 document.querySelectorAll('#indicar input,#indicar select').forEach(e=>{e.addEventListener('input',atuInd);e.addEventListener('change',atuInd)});atuInd();
 $('#i-enviar').addEventListener('click',e=>{if(!(v('#i-nome')&&v('#i-por'))){e.preventDefault();$('#i-st').textContent='Preencha o nome de quem você indica e o seu nome.'}});
 /* ===== materiais ===== */
