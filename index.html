@@ -41,7 +41,7 @@ textarea{font:16px var(--sans);width:100%;min-height:110px;padding:12px;border-r
 <body>
 <header>
   <div class="w"><img src="icon-192.png" alt=""><div><b>Ala Cidade Tiradentes II</b><span>Portal do Amigo · iniciativa independente de apoio local</span></div></div>
-  <div class="ola"><h1 id="ola">Que bom ter você aqui</h1><p id="olaSub">Um pouco de luz para o seu dia.</p><a href="#caderno" style="display:inline-block;margin-top:10px;color:#fff;font-weight:600;border:1px solid rgb(255 255 255/.5);border-radius:999px;padding:6px 14px;text-decoration:none">Meu caderno espiritual</a></div>
+  <div class="ola"><h1 id="ola">Que bom ter você aqui</h1><p id="olaSub">Um pouco de luz para o seu dia.</p><a href="#caderno" style="display:inline-block;margin-top:10px;color:#fff;font-weight:600;border:1px solid rgb(255 255 255/.5);border-radius:999px;padding:6px 14px;text-decoration:none">Meu caderno espiritual</a> <a href="#indicar" style="display:inline-block;margin-top:10px;color:#fff;font-weight:600;border:1px solid rgb(255 255 255/.5);border-radius:999px;padding:6px 14px;text-decoration:none">Indicar alguém</a></div>
 </header>
 <main>
 
@@ -89,6 +89,29 @@ textarea{font:16px var(--sans);width:100%;min-height:110px;padding:12px;border-r
   <div class="row" style="margin-top:14px"><button class="btn p" data-f="todos" aria-pressed="true">Tudo</button><button class="btn" data-f="diario" aria-pressed="false">Diário</button><button class="btn" data-f="convite" aria-pressed="false">Convites</button></div>
   <div id="cadLista" style="margin-top:8px"></div>
   <div class="row" style="justify-content:space-between;margin-top:10px"><span class="xs mut">Fica só neste celular. Se trocar de aparelho ou limpar o navegador, as anotações se perdem: copie de vez em quando.</span><button class="btn" id="cadCopiar">Copiar tudo</button></div>
+</section>
+
+<section class="card" id="indicar">
+  <span class="k">INDIQUE ALGUÉM</span><h2 style="font-size:24px;margin-top:4px">Conhece alguém que gostaria de conhecer mais sobre Jesus Cristo?</h2>
+  <p class="sm mut" style="margin:6px 0 0">Preencha o que souber. A mensagem vai pronta pelo WhatsApp para a liderança da ala, que combina com os missionários uma visita e, se você quiser, um horário com você também.</p>
+  <style>#indicar label.f{display:block;font-size:13px;color:var(--mut);font-weight:500;margin-top:10px}#indicar input,#indicar select{font:16px var(--sans);width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;margin-top:4px}#indicar .ck{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin-top:8px}#indicar .ck input{width:20px;height:20px;min-height:20px;margin-top:2px;flex:none}#indicar h3{font:600 16px var(--sans);margin:18px 0 0;color:var(--pri)}</style>
+  <h3>Quem você quer indicar</h3>
+  <label class="f">Primeiro nome ou apelido<input id="i-nome" autocomplete="off"></label>
+  <label class="f">Bairro ou ponto de referência<input id="i-reg" placeholder="Ex.: perto da escola X"></label>
+  <label class="f">Melhor dia e horário para uma visita<input id="i-hor" placeholder="Ex.: sábado à tarde"></label>
+  <label class="f">WhatsApp da pessoa (só se ela autorizou)<input id="i-tel" inputmode="tel" placeholder="(11) 91234-5678"></label>
+  <h3>O que você sabe sobre ela</h3>
+  <div id="i-crit"></div>
+  <label class="ck"><input type="checkbox" id="i-ciente"> A pessoa sabe da indicação e concordou em ser contatada</label>
+  <label class="f">Algo mais que ajude na abordagem (opcional)<input id="i-obs" placeholder="Ex.: perdeu um familiar recentemente, gosta de música"></label>
+  <h3>Sobre você</h3>
+  <label class="f">Seu nome<input id="i-por"></label>
+  <label class="f">Você é<select id="i-rel"><option>Membro da ala</option><option>Amigo da Igreja</option><option>Familiar da pessoa</option></select></label>
+  <label class="f">Sua organização na ala (se for membro)<select id="i-org"><option value="">Não se aplica</option><option>Presidência do Quórum de Élderes</option><option>Sociedade de Socorro</option><option>Presidência das Moças</option><option>Presidência dos Rapazes</option><option>Presidência da Primária</option><option>Bispado</option><option>Líder da Missão da Ala e Missionários de Ala</option></select></label>
+  <label class="f">Seu WhatsApp, para os missionários combinarem com você<input id="i-meutel" inputmode="tel"></label>
+  <label class="ck"><input type="checkbox" id="i-junto"> Posso acompanhar os missionários na visita</label>
+  <div class="row" style="margin-top:16px"><a class="btn p" id="i-enviar" target="_blank" rel="noopener" href="#indicar">Enviar indicação pelo WhatsApp</a></div>
+  <p class="xs mut" id="i-st" style="margin:8px 0 0">Use só o primeiro nome e um ponto de referência. Nada fica guardado neste portal.</p>
 </section>
 
 <section class="card" id="ajuda">
@@ -251,6 +274,19 @@ const wa=txt=>WHATS_LIDERANCA?`https://wa.me/${WHATS_LIDERANCA}?text=${encodeURI
 $('#pedVisita').href=wa(`Olá! Gostaria de receber uma visita dos missionários da Ala Cidade Tiradentes II.${assin}`);
 $('#pedOracao').href=wa(`Olá! Gostaria de pedir uma oração por mim/minha família.${assin}`);
 $('#pedDuvida').href=wa(`Olá! Tenho uma pergunta sobre o evangelho de Jesus Cristo:${assin}`);
+/* ===== indicação ===== */
+const ICRIT=[['interesse','Demonstrou interesse em conhecer Jesus Cristo ou a Igreja'],['aceitaVisita','Aceita receber a visita dos missionários'],['oracao','Pediu oração ou ajuda espiritual'],['amigoMembro','Tem amigo ou familiar membro que pode acompanhar'],['visitou','Já foi a uma reunião ou atividade da Igreja'],['livro','Recebeu ou leu o Livro de Mórmon'],['disponivel','Tem horário livre nos próximos dias'],['naArea','Mora na área da ala']];
+$('#i-crit').innerHTML=ICRIT.map(([k,l])=>`<label class="ck"><input type="checkbox" class="i-c" value="${k}"> ${esc(l)}</label>`).join('');
+if(nome)$('#i-por').value=nome;
+const v=id=>($(id).value||'').trim();
+const msgInd=()=>{const cr=[...document.querySelectorAll('.i-c:checked')].map(c=>ICRIT.find(x=>x[0]===c.value)[1]);
+  return ['📋 *INDICAÇÃO · Portal do Amigo*','§',`*Indicado:* ${v('#i-nome')}`,v('#i-reg')&&`*Região:* ${v('#i-reg')}`,v('#i-hor')&&`*Melhor horário:* ${v('#i-hor')}`,v('#i-tel')&&`*WhatsApp do indicado:* ${v('#i-tel')}`,
+   `*Sabe da indicação:* ${$('#i-ciente').checked?'Sim':'Não'}`,cr.length&&`*O que sabemos:*\n${cr.map(c=>'• '+c).join('\n')}`,v('#i-obs')&&`*Observações:* ${v('#i-obs')}`,'§',
+   `*Indicado por:* ${v('#i-por')||'(sem nome)'}`,`*Relação:* ${v('#i-rel')}`,v('#i-org')&&`*Organização:* ${v('#i-org')}`,v('#i-meutel')&&`*WhatsApp de quem indicou:* ${v('#i-meutel')}`,
+   `*Pode acompanhar a visita:* ${$('#i-junto').checked?'Sim':'Não'}`].filter(Boolean).map(x=>x==='§'?'':x).join('\n')};
+const atuInd=()=>{const ok=v('#i-nome')&&v('#i-por');const b=$('#i-enviar');b.href=ok?wa(msgInd()):'#indicar';b.style.opacity=ok?1:.5;$('#i-st').textContent=ok?'Toque para abrir o WhatsApp com a indicação pronta.':'Preencha pelo menos o nome de quem você indica e o seu nome.'};
+document.querySelectorAll('#indicar input,#indicar select').forEach(e=>{e.addEventListener('input',atuInd);e.addEventListener('change',atuInd)});atuInd();
+$('#i-enviar').addEventListener('click',e=>{if(!(v('#i-nome')&&v('#i-por'))){e.preventDefault();$('#i-st').textContent='Preencha o nome de quem você indica e o seu nome.'}});
 /* ===== materiais ===== */
 $('#mats').innerHTML=MATS.map(([ti,de,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener" style="display:block;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit"><b style="color:var(--pri)">${esc(ti)}</b><span class="sm mut" style="display:block">${esc(de)}</span></a>`).join('');
 /* ===== PWA ===== */
